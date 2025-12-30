@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Mahannop Ooppanul</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Resume of Mahannop Ooppanul - Training Specialist (Kitchen) & Culinary Instructor">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        
+        body { font-family: 'Sarabun', sans-serif; }
+        
+        /* Expand Animation */
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
+            opacity: 0;
+        }
+        .expand-content.open {
+            max-height: 1000px;
+            opacity: 1;
+        }
+
+        /* Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Effect */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Chat Modal */
+        .chat-modal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+        .chat-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Image Overlay */
+        .img-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .group:hover .img-overlay { opacity: 1; }
+
+        /* --- PRINT SETTINGS (ONE PAGE MAGIC) --- */
+        @media print {
+            @page {
+                margin: 0;
+                size: A4;
+            }
+            
+            body {
+                background-color: white !important;
+                color: black !important;
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+                overflow: visible !important;
+                /* Scale content to fit width */
+                min-width: 1024px; 
+            }
+
+            .dark { color: black !important; background-color: white !important; }
+            .no-print { display: none !important; } /* Hide buttons */
+            
+            /* Main Layout Fixes for Print */
+            #resume-content {
+                display: flex !important;
+                flex-direction: row !important; /* Force side-by-side */
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+                /* Shrink everything to fit one page */
+                zoom: 0.75; 
+            }
+
+            /* Left Sidebar Adjustment */
+            .w-full.md\:w-\[35\%\] {
+                width: 30% !important;
+                padding: 1.5rem !important;
+                background-color: #0f172a !important; /* Force dark background */
+                color: white !important;
+            }
+            .w-full.md\:w-\[35\%\] * {
+                color: white !important; /* Force white text */
+            }
+            /* Right Content Adjustment */
+            .w-full.md\:w-\[65\%\] {
+                width: 70% !important;
+                padding: 1.5rem !important;
+            }
+
+            /* Typography Scaling */
+            h1 { font-size: 1.8rem !important; line-height: 1.2 !important; }
+            h2 { font-size: 1.2rem !important; margin-bottom: 0.5rem !important; margin-top: 1rem !important; }
+            h3 { font-size: 1rem !important; }
+            p, li, span, div { font-size: 0.85rem !important; line-height: 1.4 !important; }
+            
+            /* Content Visibility */
+            .expand-content { 
+                display: block !important; 
+                max-height: none !important; 
+                opacity: 1 !important; 
+                padding-top: 0 !important;
+                padding-bottom: 0.5rem !important;
+            }
+            .toggle-btn { display: none !important; } /* Hide toggles */
+            
+            /* Compact Spacing */
+            .gap-6 { gap: 1rem !important; }
+            .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem !important; }
+            .mb-8 { margin-bottom: 1rem !important; }
+            .mt-4 { margin-top: 0.5rem !important; }
+            .p-8 { padding: 1rem !important; }
+            .py-4 { padding-top: 0.2rem !important; padding-bottom: 0.2rem !important; }
+            
+            /* Hide visual fluff */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-pulse-slow { animation: none !important; }
+            
+            /* Ensure text is dark on white background */
+            .text-slate-600 { color: #334155 !important; }
+            .bg-slate-50 { background-color: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300 pb-24 relative">
+
+    <!-- Floating Controls (Z-Index increased to 100 to fix unclickable issue) -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 no-print items-end">
+        
+        <!-- Top Row Controls -->
+        <div class="flex gap-2">
+            <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="bg-white/90 dark:bg-slate-800/90 backdrop-blur rounded-full shadow-lg w-10 h-10 flex items-center justify-center border border-gray-200 dark:border-slate-700 text-slate-600 dark:text-yellow-400 hover:scale-110 transition-transform">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+
+            <!-- Language Switcher -->
+            <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur rounded-full shadow-lg p-1 flex border border-gray-200 dark:border-slate-700">
+                <button onclick="switchLang('en')" id="btn-en" class="px-4 py-1 rounded-full text-sm font-bold transition-all bg-blue-600 text-white">EN</button>
+                <button onclick="switchLang('th')" id="btn-th" class="px-4 py-1 rounded-full text-sm font-bold transition-all text-gray-500 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-700">TH</button>
+            </div>
+        </div>
+        
+        <!-- Bottom Row Controls -->
+        <div class="flex gap-2 items-center">
+            <!-- AI Chat Button -->
+            <button onclick="toggleChat()" class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-5 py-3 rounded-full shadow-xl transition-transform active:scale-95 flex items-center gap-2 border border-white/20">
+                <i class="fas fa-sparkles text-yellow-300"></i> <span>Ask AI</span>
+            </button>
+
+            <!-- Save as PDF Button (Click area fixed) -->
+            <button onclick="printResume()" class="bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white px-5 py-3 rounded-full shadow-xl transition-transform active:scale-95 flex items-center gap-2 cursor-pointer relative z-[100]">
+                <i class="fas fa-print"></i> <span>Print / Save PDF (1 Page)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="ai-chat-modal" class="chat-modal fixed bottom-24 right-6 z-[90] w-full max-w-sm bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 overflow-hidden flex flex-col no-print" style="height: 500px; max-height: 80vh;">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-4 text-white flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                    <i class="fas fa-robot text-white text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm">Mahannop's AI</h3>
+                    <p class="text-xs text-slate-400">Powered by Gemini ✨</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-slate-400 hover:text-white transition"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <!-- Chat Body -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-slate-50 dark:bg-slate-900 space-y-4 text-sm">
+            <div class="flex gap-2 items-start">
+                <div class="w-6 h-6 rounded-full bg-purple-100 flex-shrink-0 flex items-center justify-center mt-1">
+                    <i class="fas fa-robot text-purple-600 text-xs"></i>
+                </div>
+                <div class="bg-white dark:bg-slate-700 dark:text-slate-200 p-3 rounded-tr-lg rounded-br-lg rounded-bl-lg shadow-sm border border-gray-100 dark:border-slate-600 text-gray-700">
+                    Hello! Ask me anything about Mahannop's skills or experience. <br><br>สวัสดีครับ ถามข้อมูลเกี่ยวกับประสบการณ์ของคุณมหรรณพได้เลยครับ
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-3 bg-white dark:bg-slate-800 border-t border-gray-100 dark:border-slate-700">
+            <form onsubmit="handleChatSubmit(event)" class="relative">
+                <input type="text" id="user-input" placeholder="Type a question..." class="w-full pl-4 pr-12 py-3 bg-gray-100 dark:bg-slate-700 dark:text-white rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-all placeholder-gray-400">
+                <button type="submit" class="absolute right-2 top-1.5 w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-colors shadow-md">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Resume Container -->
+    <div id="resume-content" class="max-w-4xl mx-auto my-8 bg-white dark:bg-slate-800 shadow-2xl rounded-xl overflow-hidden flex flex-col md:flex-row transition-colors duration-300">
+
+        <!-- Left Sidebar (Profile & Skills) -->
+        <div class="w-full md:w-[35%] bg-slate-900 dark:bg-slate-950 text-white p-8 flex flex-col gap-6 relative">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+
+            <!-- Profile Image & Name (Clickable Upload) -->
+            <div class="text-center mt-4 reveal">
+                <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="previewImage(event)">
+                
+                <div onclick="document.getElementById('profile-upload').click()" class="w-40 h-40 mx-auto rounded-full bg-slate-800 border-4 border-blue-500 mb-4 overflow-hidden shadow-lg relative cursor-pointer transform hover:scale-105 transition duration-500 group print:w-32 print:h-32">
+                    <img id="profile-img" src="./image.png" 
+                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Mahannop+O&background=0f172a&color=fff&size=256&font-size=0.33';"
+                         alt="Mahannop Ooppanul" 
+                         class="w-full h-full object-cover">
+                    
+                    <div class="img-overlay absolute inset-0 flex items-center justify-center no-print">
+                        <div class="text-center">
+                            <i class="fas fa-camera text-2xl mb-1"></i>
+                            <p class="text-[10px] uppercase font-bold tracking-widest">Change Photo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="text-2xl font-bold uppercase tracking-wider leading-tight text-white print:text-xl">MAHANNOP<br>OOPPANUL</h1>
+                <p class="text-blue-400 text-sm mt-2 font-medium h-5 print:text-xs"><span id="typing-text" class="typing-cursor"></span></p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="mt-4 reveal">
+                <h3 class="text-xs font-bold uppercase text-slate-400 mb-3 flex items-center gap-2">
+                    <i class="fas fa-address-book"></i> <span class="lang-en">Contact Me</span><span class="lang-th hidden">ติดต่อฉัน</span>
+                </h3>
+                
+                <div class="space-y-3 print:space-y-1">
+                    <div class="group flex items-center gap-3 bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-lg transition shadow-lg w-full border border-blue-500 no-underline print:bg-transparent print:border-0 print:p-0 print:shadow-none">
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center print:hidden">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-blue-200 uppercase font-bold tracking-wider print:hidden">Email</div>
+                            <div class="text-sm font-semibold truncate print:text-xs">Makam0041@gmail.com</div>
+                        </div>
+                    </div>
+
+                    <div class="group flex items-center gap-3 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white p-3 rounded-lg transition border border-slate-700 no-underline print:bg-transparent print:border-0 print:p-0">
+                        <div class="w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center print:hidden">
+                            <i class="fas fa-phone text-green-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider print:hidden">Call</div>
+                            <div class="text-sm font-semibold print:text-xs">094-621-8177</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50 print:bg-transparent print:border-0 print:p-0">
+                        <div class="w-8 h-8 flex items-center justify-center print:hidden">
+                            <i class="fas fa-map-marker-alt text-red-400"></i>
+                        </div>
+                        <div class="text-sm text-slate-300 print:text-white print:text-xs">Bangkok, Thailand</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="flex-grow mt-2 reveal">
+                <h3 class="text-xs font-bold uppercase text-slate-400 mb-4 flex items-center gap-2">
+                    <i class="fas fa-tools"></i> <span class="lang-en">Skills</span><span class="lang-th hidden">ทักษะ</span>
+                </h3>
+                <div class="space-y-4 text-sm group-container print:space-y-2">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-white lang-en">Training & Dev.</span>
+                            <span class="font-medium text-white lang-th hidden">การฝึกอบรม & พัฒนา</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style="width: 95%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-white lang-en">Thai & Western</span>
+                            <span class="font-medium text-white lang-th hidden">อาหารไทย/ตะวันตก</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style="width: 90%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-white lang-en">Kitchen Mgmt</span>
+                            <span class="font-medium text-white lang-th hidden">จัดการครัว</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style="width: 85%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="w-full md:w-[65%] bg-slate-50 dark:bg-slate-900 p-8 md:p-10 transition-colors duration-300">
+            
+            <!-- Summary -->
+            <div class="mb-8 reveal">
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-4 border-l-4 border-blue-600 pl-4 transition-colors">
+                    <span class="lang-en">SUMMARY</span><span class="lang-th hidden">สรุปข้อมูล</span>
+                </h2>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 leading-relaxed text-sm transition-colors print:border-0 print:p-0">
+                    <span class="lang-en">Versatile Culinary Professional and Training Specialist with over 8 years of experience. Expertise in kitchen standard training (Domestic & SEA), quality auditing, and curriculum development. Proven track record in high-volume production and Michelin-plate restaurants.</span>
+                    <span class="lang-th hidden">เชฟมืออาชีพและวิทยากรฝึกอบรมผู้เชี่ยวชาญกว่า 8 ปี ชำนาญด้านการอบรมมาตรฐานครัว (ทั้งในและต่างประเทศ) การตรวจสอบคุณภาพ (Audit) และการพัฒนาสื่อการสอน มีประสบการณ์ทั้งในโรงงานผลิตอาหารและร้านอาหารระดับมิชลิน</span>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-8 reveal">
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2 transition-colors">
+                    <i class="fas fa-briefcase text-blue-600"></i> 
+                    <span class="lang-en">EXPERIENCE</span><span class="lang-th hidden">ประสบการณ์</span>
+                </h2>
+
+                <div class="space-y-4">
+
+                    <!-- Job: Black Canyon -->
+                    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition border-l-4 border-l-blue-500 print:shadow-none print:border-0 print:border-l-4 print:border-l-black">
+                        <div class="p-4 flex justify-between items-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition" onclick="toggleJob('job1', this)">
+                            <div>
+                                <h3 class="font-bold text-slate-800 dark:text-white text-lg">Training Specialist (Kitchen)</h3>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wide mt-1">
+                                    <span class="lang-en">Training & Dev. Dept. @ Black Canyon (Thailand)</span>
+                                    <span class="lang-th hidden">แผนกฝึกอบรมและพัฒนา @ Black Canyon (Thailand)</span>
+                                    <span class="text-blue-600 dark:text-blue-400 block mt-1 print:text-black">May 2024 – Present</span>
+                                </div>
+                            </div>
+                            <button class="toggle-btn w-8 h-8 rounded-full bg-blue-100 dark:bg-slate-700 text-blue-600 dark:text-slate-300 flex items-center justify-center transform transition-transform duration-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="job1" class="expand-content bg-white dark:bg-slate-800 px-4 border-t border-slate-100 dark:border-slate-700 open" style="max-height: 1000px; opacity: 1;">
+                            <div class="py-4">
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-en">
+                                    <li>Conduct kitchen standard training for all employees across <strong>over 350 domestic and international branches</strong> (South East Asia).</li>
+                                    <li>Collaborate with R&D department to innovate and develop new menus.</li>
+                                    <li>Audit restaurant quality, focusing on cleaning protocols and adherence to company standards.</li>
+                                    <li>Provide On-the-job Training (OJT) on standard operating procedures for Kitchen, Service, and Beverage Bar staff.</li>
+                                    <li>Develop training materials and documentation to update and review standards for all branches.</li>
+                                </ul>
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-th hidden">
+                                    <li>อบรมมาตรฐานครัวให้แก่พนักงานใน<strong>กว่า 350 สาขา ทั้งในและต่างประเทศ</strong> (South East Asia)</li>
+                                    <li>ร่วมมือกับแผนกอาร์แอนด์ดีในการคิดค้นเมนูใหม่</li>
+                                    <li>ตรวจสอบคุณภาพของร้าน (QSC) วิธีการทำความสะอาด และการปฏิบัติตามมาตรฐานของบริษัท</li>
+                                    <li>สอนงานหน้างาน (On-the-job Training) เรื่องมาตรฐานการทำงานให้แก่พนักงานส่วนครัว บริการ และบาร์น้ำ</li>
+                                    <li>จัดทำเอกสารและสื่อการสอนเพื่ออัปเดตและทบทวนมาตรฐานให้แก่สาขา</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job: Wandee -->
+                    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition print:shadow-none print:border-0">
+                        <div class="p-4 flex justify-between items-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition" onclick="toggleJob('job2', this)">
+                            <div>
+                                <h3 class="font-bold text-slate-800 dark:text-white text-lg">Culinary Instructor</h3>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wide mt-1">
+                                    Wandee Culinary College
+                                    <span class="text-slate-500 dark:text-slate-400 block mt-1">May 2022 – Apr 2024</span>
+                                </div>
+                            </div>
+                            <button class="toggle-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transform transition-transform duration-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="job2" class="expand-content bg-white dark:bg-slate-800 px-4 border-t border-slate-100 dark:border-slate-700">
+                            <div class="py-4">
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-en">
+                                    <li>Lead the Global Gastronomy Program curriculum design.</li>
+                                    <li>Instruct on Thai, Western, Modern cuisines & Molecular Gastronomy.</li>
+                                    <li>Teach operational skills: Preservation, Catering, Hygiene.</li>
+                                </ul>
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-th hidden">
+                                    <li>เป็นหัวหน้าโครงการ Global Gastronomy ออกแบบหลักสูตรการสอน</li>
+                                    <li>สอนทำอาหารไทย ตะวันตก อาหารสมัยใหม่ และโมเลกุล</li>
+                                    <li>สอนทักษะปฏิบัติการ: การถนอมอาหาร จัดเลี้ยง และสุขอนามัย</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job: Farm Factory -->
+                    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition print:shadow-none print:border-0">
+                        <div class="p-4 flex justify-between items-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition" onclick="toggleJob('job3', this)">
+                            <div>
+                                <h3 class="font-bold text-slate-800 dark:text-white text-lg">Central Kitchen Manager</h3>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wide mt-1">
+                                    Farm Factory (CFP Restaurant)
+                                    <span class="text-slate-500 dark:text-slate-400 block mt-1">2021 – 2022</span>
+                                </div>
+                            </div>
+                            <button class="toggle-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transform transition-transform duration-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="job3" class="expand-content bg-white dark:bg-slate-800 px-4 border-t border-slate-100 dark:border-slate-700">
+                            <div class="py-4">
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-en">
+                                    <li>Managed end-to-end food production and QC for all branches.</li>
+                                    <li>Collaborated with R&D on seasonal menus.</li>
+                                    <li>Optimized inventory forecasting (Demand Planning).</li>
+                                </ul>
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-th hidden">
+                                    <li>บริหารการผลิตและ QC อาหารส่งสาขาทั้งหมด</li>
+                                    <li>ร่วมมือกับ R&D พัฒนาเมนูใหม่ตามฤดูกาล</li>
+                                    <li>วางแผนสต็อกวัตถุดิบแม่นยำ ลดของเสีย (Food Waste)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Job: Baankhanitha -->
+                     <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition print:shadow-none print:border-0">
+                        <div class="p-4 flex justify-between items-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition" onclick="toggleJob('job4', this)">
+                            <div>
+                                <h3 class="font-bold text-slate-800 dark:text-white text-lg">Sous Chef</h3>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wide mt-1">
+                                    Baankhanitha (Michelin Plate)
+                                    <span class="text-slate-500 dark:text-slate-400 block mt-1">2020 – 2021</span>
+                                </div>
+                            </div>
+                            <button class="toggle-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transform transition-transform duration-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="job4" class="expand-content bg-white dark:bg-slate-800 px-4 border-t border-slate-100 dark:border-slate-700">
+                            <div class="py-4">
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-en">
+                                    <li>Assisted Executive Chef in Michelin-standard operations.</li>
+                                    <li>Managed procurement and cost control.</li>
+                                    <li>Supervised POS systems.</li>
+                                </ul>
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-th hidden">
+                                    <li>ช่วย Executive Chef ดูแลมาตรฐานระดับมิชลิน</li>
+                                    <li>จัดการการจัดซื้อและคุม Cost อาหาร</li>
+                                    <li>ดูแลระบบ POS ของร้าน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job: S&P -->
+                     <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition print:shadow-none print:border-0">
+                        <div class="p-4 flex justify-between items-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition" onclick="toggleJob('job5', this)">
+                            <div>
+                                <h3 class="font-bold text-slate-800 dark:text-white text-lg">Chef Apprentice</h3>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wide mt-1">
+                                    S&P Syndicate
+                                    <span class="text-slate-500 dark:text-slate-400 block mt-1">2016 – 2020</span>
+                                </div>
+                            </div>
+                            <button class="toggle-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transform transition-transform duration-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="job5" class="expand-content bg-white dark:bg-slate-800 px-4 border-t border-slate-100 dark:border-slate-700">
+                            <div class="py-4">
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-en">
+                                    <li>Rotated through all key stations: Sauce, Soup, Cold Kitchen.</li>
+                                    <li>Mastered standard recipes and proposed new seasonal dishes.</li>
+                                </ul>
+                                <ul class="list-disc ml-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 lang-th hidden">
+                                    <li>หมุนเวียนปฏิบัติงานทุกสเตชั่น: ครัวซอส, ซุป, ครัวเย็น</li>
+                                    <li>เรียนรู้สูตรมาตรฐานและนำเสนอเมนูใหม่</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="mt-8 reveal">
+                <h2 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 border-b pb-2 dark:border-slate-700">
+                    <i class="fas fa-graduation-cap text-blue-600"></i>
+                    <span class="lang-en">EDUCATION</span><span class="lang-th hidden">การศึกษา</span>
+                </h2>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded border border-slate-200 dark:border-slate-700 transition-colors print:border-0 print:p-0">
+                    <div class="flex flex-col md:flex-row justify-between md:items-center mb-2">
+                        <div class="font-bold text-lg text-slate-800 dark:text-white">B.H.E. Food & Nutrition</div>
+                        <div class="text-sm text-slate-500 dark:text-slate-400 font-medium">2016 - 2021</div>
+                    </div>
+                    <div class="text-sm text-slate-600 dark:text-slate-300 mb-2">
+                        Rajamangala University of Technology Krungthep
+                    </div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 border-t dark:border-slate-700 pt-2 mt-2 flex items-center gap-2">
+                        <i class="fas fa-award text-yellow-500"></i>
+                        <span><span class="lang-en">Chef Scholarship Student @ S&P Syndicate</span><span class="lang-th hidden">นักเรียนทุนช่างฝีมืออาหาร @ S&P</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Print Function
+        function printResume() {
+            window.print();
+        }
+
+        // 2. Language Toggle
+        function switchLang(lang) {
+            const enElements = document.querySelectorAll('.lang-en');
+            const thElements = document.querySelectorAll('.lang-th');
+            const btnEn = document.getElementById('btn-en');
+            const btnTh = document.getElementById('btn-th');
+
+            if (lang === 'th') {
+                enElements.forEach(el => el.classList.add('hidden'));
+                thElements.forEach(el => el.classList.remove('hidden'));
+                btnTh.classList.replace('text-gray-500', 'text-white');
+                btnTh.classList.replace('hover:bg-gray-200', 'bg-blue-600');
+                btnEn.classList.replace('text-white', 'text-gray-500');
+                btnEn.classList.replace('bg-blue-600', 'bg-gray-100');
+            } else {
+                thElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+                btnEn.classList.replace('text-gray-500', 'text-white');
+                btnEn.classList.replace('hover:bg-gray-200', 'bg-blue-600');
+                btnTh.classList.replace('text-white', 'text-gray-500');
+                btnTh.classList.replace('bg-blue-600', 'bg-gray-100');
+            }
+        }
+
+        // 3. Dark Mode Toggle
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // 4. Accordion Logic
+        function toggleJob(id, btnElement) {
+            const content = document.getElementById(id);
+            const icon = btnElement.querySelector('.toggle-btn');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                document.querySelectorAll('.expand-content').forEach(el => el.classList.remove('open'));
+                document.querySelectorAll('.toggle-btn').forEach(el => el.style.transform = 'rotate(0deg)');
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 5. Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        });
+
+        // 6. Typing Effect for Title
+        const text = "Training Specialist (Kitchen)";
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typingElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(() => {
+                    typingElement.classList.remove('typing-cursor');
+                }, 2000);
+            }
+        }
+        
+        setTimeout(typeWriter, 800);
+
+        // 7. Image Upload Preview
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-img');
+                output.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // 8. Gemini AI Chat Logic
+        const apiKey = ""; // API Key
+        
+        function toggleChat() {
+            const modal = document.getElementById('ai-chat-modal');
+            modal.classList.toggle('open');
+            if (modal.classList.contains('open')) {
+                document.getElementById('user-input').focus();
+            }
+        }
+
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+            const typingId = addTypingIndicator();
+
+            try {
+                const resumeContent = document.getElementById('resume-content').innerText;
+                const prompt = `
+                    You are an AI assistant representing Mahannop Ooppanul based on his resume. 
+                    Resume context: ${resumeContent}
+                    User asks: "${message}"
+                    Answer professionally and friendly in the same language as the user.
+                `;
+
+                const response = await callGeminiAPI(prompt);
+                removeMessage(typingId);
+                addMessage(response, 'ai');
+
+            } catch (error) {
+                removeMessage(typingId);
+                addMessage("ขออภัยครับ ระบบขัดข้องชั่วคราว (API Error).", 'ai');
+            }
+        }
+
+        async function callGeminiAPI(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+            const response = await fetchWithBackoff(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response.";
+        }
+
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                    return res;
+                } catch (err) {
+                    if (i === retries - 1) throw err;
+                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatBody = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = `flex gap-2 items-start ${sender === 'user' ? 'flex-row-reverse' : ''}`;
+            
+            const icon = sender === 'ai' 
+                ? '<div class="w-6 h-6 rounded-full bg-purple-100 flex-shrink-0 flex items-center justify-center mt-1"><i class="fas fa-robot text-purple-600 text-xs"></i></div>'
+                : '<div class="w-6 h-6 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center mt-1"><i class="fas fa-user text-blue-600 text-xs"></i></div>';
+
+            const bubbleClass = sender === 'ai' 
+                ? 'bg-white dark:bg-slate-700 dark:text-slate-200 text-gray-700 rounded-tr-lg rounded-br-lg rounded-bl-lg border border-gray-100 dark:border-slate-600' 
+                : 'bg-blue-600 text-white rounded-tl-lg rounded-bl-lg rounded-br-lg';
+
+            const content = sender === 'ai' ? marked.parse(text) : text;
+
+            div.innerHTML = `
+                ${icon}
+                <div class="p-3 shadow-sm text-sm max-w-[85%] ${bubbleClass}">
+                    ${content}
+                </div>
+            `;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const chatBody = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex gap-2 items-start';
+            div.innerHTML = `
+                <div class="w-6 h-6 rounded-full bg-purple-100 flex-shrink-0 flex items-center justify-center mt-1"><i class="fas fa-robot text-purple-600 text-xs"></i></div>
+                <div class="bg-white dark:bg-slate-700 p-3 rounded-tr-lg rounded-br-lg rounded-bl-lg shadow-sm border border-gray-100 dark:border-slate-600 text-gray-500 flex gap-1 items-center h-10">
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                </div>
+            `;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            return id;
+        }
+
+        function removeMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+    </script>
+</body>
+</html>
+
+
